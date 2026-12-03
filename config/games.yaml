@@ -143,7 +143,7 @@
   displayName: "Snowman Survival"
   aliases:
     - "ss"
-  active: false
+  active: true
   scoreType: "medals"
   shouldTrack: true
   hasPreLobby: false
@@ -229,4 +229,18 @@
   gameFlags:
     - "DiscordRpcPlayerTracking"
     - "IgnoreScoreboardUpdates"
+    - "MiniGame"
+
+
+- name: "snowdown"
+  displayName: "Snowdown"
+  aliases:
+    - "sd"
+  active: true
+  scoreType: "wins"
+  shouldTrack: true
+  hasPreLobby: false
+  icon: "https://forums.cubecraftcdn.com/xenforo/data/avatars/o/307/307406.jpg?1591095808"
+  gameFlags:
+    - "DiscordRpcPlayerTracking"
     - "MiniGame"
