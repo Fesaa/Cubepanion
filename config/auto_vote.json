@@ -508,5 +508,34 @@
         ]
       }
     ]
+  },
+  {
+    "gameId": 17,
+    "gameName": "Disasters",
+    "hotbarSlot": 0,
+    "categories": [
+      {
+        "id": "snowdown_voting",
+        "name": "Snowdown",
+        "itemId": "snowball",
+        "choiceIndex": -1,
+        "menuTitle": "Mode",
+        "options": [
+          {
+            "slot": 12,
+            "name": "Normal",
+            "defaultSelected": true
+          },
+          {
+            "slot": 14,
+            "name": "Chaos"
+          },
+          {
+            "slot": -1,
+            "name": "Don't vote"
+          }
+        ]
+      }
+    ]
   }
 ]
