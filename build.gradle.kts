@@ -10,7 +10,7 @@ val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().
 group = "art.ameliah.laby.addons"
 version = providers.environmentVariable("VERSION").getOrElse("1.0.0")
 
-java.toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+java.toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 
 labyMod {
     defaultPackageName = "art.ameliah.laby.addons.cubepanion"
