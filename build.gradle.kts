@@ -10,7 +10,7 @@ val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().
 group = "art.ameliah.laby.addons"
 version = providers.environmentVariable("VERSION").getOrElse("1.0.0")
 
-java.toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+java.toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 
 labyMod {
     defaultPackageName = "art.ameliah.laby.addons.cubepanion"
@@ -31,7 +31,7 @@ labyMod {
         displayName = "Cubepanion"
         author = "Amelia"
         description = "A CubeCraft focused LabyMod addon that provides a ton of useful features!\nNot affiliated with Ziax/CubeCraft in any way."
-        minecraftVersion = "1.20<*"
+        minecraftVersion = "26.1<*"
         version = rootProject.version.toString()
         releaseChannel = ReleaseChannels.PRODUCTION
     }
