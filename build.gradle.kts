@@ -31,7 +31,7 @@ labyMod {
         displayName = "Cubepanion"
         author = "Amelia"
         description = "A CubeCraft focused LabyMod addon that provides a ton of useful features!\nNot affiliated with Ziax/CubeCraft in any way."
-        minecraftVersion = "1.20<*"
+        minecraftVersion = "26.1<*"
         version = rootProject.version.toString()
         releaseChannel = ReleaseChannels.PRODUCTION
     }
