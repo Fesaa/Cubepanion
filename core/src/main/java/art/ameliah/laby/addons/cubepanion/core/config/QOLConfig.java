@@ -28,6 +28,8 @@ public class QOLConfig extends Config {
   private final ConfigProperty<Integer> range = new ConfigProperty<>(10);
   @SwitchSetting
   private final ConfigProperty<Boolean> noDropSkyBlock = new ConfigProperty<>(false);
+  @SwitchSetting
+  private final ConfigProperty<Boolean> noMineLowDurability = new ConfigProperty<>(false);
   @SpriteSlot(x = 3, y = 1)
   @SwitchSetting
   private final ConfigProperty<Boolean> respawnTimer = new ConfigProperty<>(false);
@@ -53,6 +55,10 @@ public class QOLConfig extends Config {
 
   public ConfigProperty<Boolean> getNoDropSkyBlock() {
     return noDropSkyBlock;
+  }
+
+  public ConfigProperty<Boolean> getNoMineLowDurability() {
+    return noMineLowDurability;
   }
 
   public ConfigProperty<Boolean> getMapSelector() {
