@@ -101,6 +101,10 @@
           "name": "Don't drop tools",
           "description": "Prevents you from dropping tools & armour in Skyblock with the drop key."
         },
+        "noMineLowDurability": {
+          "name": "Protect enchanted tools",
+          "description": "Prevents you from mining in Skyblock with a tool that has at least 2 enchantments and less than 10 durability left."
+        },
         "mapSelector": {
           "name": "Map Selector Indicator",
           "description": "Changes the icon into a red glass paint if the map is not available."
@@ -575,6 +579,7 @@
     "messages": {
       "voteReminder": "Don't forget to vote!",
       "preventedDrop": "Prevented you from dropping a tool!",
+      "preventedMining": "Prevented you from breaking your enchanted tool!",
       "build_limit_reached": "Build limit reached in %s!",
       "chests_finder": {
         "found": "Found a chest @ ",
