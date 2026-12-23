@@ -37,6 +37,8 @@ public abstract class ChestFinderLink {
 
   public abstract @NotNull List<ChestLocation> getChestLocations();
 
+  public abstract @NotNull ChestDump dumpChests();
+
   public void displayLocations() {
     List<ChestLocation> chestLocations = getChestLocations();
     if (!chestLocations.isEmpty()) {
@@ -64,5 +66,7 @@ public abstract class ChestFinderLink {
   public @NotNull List<ChestLocation> getLocations() {
     return this.locations;
   }
+
+  public record ChestDump(int loadedChunks, List<ChestLocation> chests) {}
 
 }

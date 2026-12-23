@@ -18,6 +18,7 @@ public class Debug extends Command {
     withSubCommand(new LevelsCommand(addon));
     withSubCommand(new PrintDebugRequestsCommand(addon));
     withSubCommand(new GamesCommand(addon));
+    withSubCommand(new DumpChestsCommand(addon));
   }
 
   @Override
