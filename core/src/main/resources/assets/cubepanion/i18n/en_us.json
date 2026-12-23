@@ -103,7 +103,7 @@
         },
         "noMineLowDurability": {
           "name": "Protect enchanted tools",
-          "description": "Prevents you from mining in Skyblock with a tool that has at least 2 enchantments and less than 10 durability left."
+          "description": "Prevents you from mining in Skyblock with a tool that has at least 1 enchantment and less than 10 durability left."
         },
         "mapSelector": {
           "name": "Map Selector Indicator",

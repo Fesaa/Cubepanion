@@ -101,7 +101,7 @@ public class MultiPlayerGameModeMixin {
     if (!isTool || !itemStack.isDamageableItem()) {
       return;
     }
-    if (itemStack.getEnchantments().size() < 2) {
+    if (itemStack.getEnchantments().isEmpty()) {
       return;
     }
     if (itemStack.getMaxDamage() - itemStack.getDamageValue() >= 10) {
