@@ -252,7 +252,7 @@ public class CubepanionAPI {
   }
 
   public CompletableFuture<List<ChestLocation>> loadChestLocations() {
-    return this.get(this.baseUrl+"/Chests", chestLocationToken);
+    return this.get(this.baseUrlv2+"/Chest", chestLocationToken);
   }
 
   public CompletableFuture<List<GameMap>> loadGameMaps() {

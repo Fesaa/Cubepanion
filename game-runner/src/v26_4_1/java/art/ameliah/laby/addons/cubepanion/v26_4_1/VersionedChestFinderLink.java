@@ -34,7 +34,7 @@ public class VersionedChestFinderLink extends ChestFinderLink {
       return this.locations;
     }
 
-    var validLocations = CubepanionAPI.I().getChestLocations();
+    var permanentLocations = CubepanionAPI.I().getChestLocations();
 
     ChunkPos pos = player.chunkPosition();
     ClientLevel level = con.getLevel();
@@ -45,7 +45,7 @@ public class VersionedChestFinderLink extends ChestFinderLink {
         for (Map.Entry<BlockPos, BlockEntity> entry : chunk.getBlockEntities().entrySet()) {
           if (entry.getValue().getType().equals(BlockEntityTypes.CHEST)) {
             ChestLocation loc = new ChestLocation(entry.getKey().getX(), entry.getKey().getY(), entry.getKey().getZ());
-            if (validLocations.contains(loc)) {
+            if (!permanentLocations.contains(loc)) {
               this.locations.add(loc);
             }
           }
