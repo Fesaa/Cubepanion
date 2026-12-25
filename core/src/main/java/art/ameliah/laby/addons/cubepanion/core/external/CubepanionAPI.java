@@ -7,6 +7,8 @@ import art.ameliah.laby.addons.cubepanion.core.utils.gamemaps.AbstractGameMap;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
+import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -271,12 +273,41 @@ public class CubepanionAPI {
       return CompletableFuture.completedFuture(null);
     }
 
+    var functionLink = Cubepanion.get().getFunctionLink();
+    if (functionLink == null) {
+      return CompletableFuture.failedFuture(new IllegalStateException("FunctionLink is not available"));
+    }
+
+    return functionLink.loadPlayerCertificate().thenComposeAsync(certificate -> {
+      if (certificate == null) {
+        return CompletableFuture.failedFuture(
+            new IllegalStateException("No Mojang key pair available for this account, can't sign the submission"));
+      }
+
+      return this.submitSigned(submission, certificate);
+    });
+  }
+
+  private CompletableFuture<Void> submitSigned(Submission submission, PlayerCertificate certificate) {
+    byte[] body = GsonUtil.DEFAULT_GSON.toJson(submission).getBytes(StandardCharsets.UTF_8);
+
+    Map<String, String> headers;
+    try {
+      headers = SubmissionSigner.sign(certificate, body, System.currentTimeMillis());
+    } catch (GeneralSecurityException e) {
+      return CompletableFuture.failedFuture(e);
+    }
+
     CompletableFuture<Void> future = new CompletableFuture<>();
 
-    Request.ofString()
-        .url(this.baseUrlv2+"/Leaderboard/new")
+    var request = Request.ofString()
+        .url(this.baseUrlv2+"/Leaderboard/signed")
         .method(Method.POST)
-        .json(submission)
+        .contentType("application/json")
+        .write(body);
+    headers.forEach(request::addHeader);
+
+    request
         .async()
         .execute(c -> {
           if (c.hasException()) {
@@ -286,6 +317,7 @@ public class CubepanionAPI {
 
           if (c.getStatusCode() != 202) {
             future.completeExceptionally(new Exception("Server returned status code " + c.getStatusCode()));
+            return;
           }
 
           future.complete(null);

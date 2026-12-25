@@ -1,12 +1,12 @@
 package art.ameliah.laby.addons.cubepanion.v26_1_2;
 
 import art.ameliah.laby.addons.cubepanion.core.accessors.CCItemStack;
+import art.ameliah.laby.addons.cubepanion.core.external.PlayerCertificate;
 import art.ameliah.laby.addons.cubepanion.core.versionlinkers.FunctionLink;
-import io.netty.channel.Channel;
-import io.netty.channel.EventLoop;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import javax.inject.Singleton;
 import net.labymod.api.models.Implements;
@@ -28,8 +28,17 @@ import org.jetbrains.annotations.Nullable;
 public class VersionedFunctionLink extends FunctionLink {
 
   @Override
-  public EventLoop getEventLoop(Channel channel) {
-    return channel.eventLoop();
+  public CompletableFuture<@Nullable PlayerCertificate> loadPlayerCertificate() {
+    Minecraft minecraft = Minecraft.getInstance();
+    // The key manager isn't thread safe, only touch it on the main thread
+    return CompletableFuture
+        .supplyAsync(() -> minecraft.getProfileKeyPairManager().prepareKeyPair(), minecraft)
+        .thenCompose(Function.identity())
+        .thenApply(optional -> optional.map(keyPair -> {
+          var data = keyPair.publicKey().data();
+          return new PlayerCertificate(keyPair.privateKey(), data.key(),
+              data.expiresAt().toEpochMilli(), data.keySignature());
+        }).orElse(null));
   }
 
   @Override

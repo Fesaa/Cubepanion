@@ -1,8 +1,6 @@
 package art.ameliah.laby.addons.cubepanion.core.commands.debug;
 
 import art.ameliah.laby.addons.cubepanion.core.Cubepanion;
-import art.ameliah.laby.addons.cubepanion.core.cubesocket.CubeSocket;
-import art.ameliah.laby.addons.cubepanion.core.cubesocket.session.CubeSocketSession;
 import art.ameliah.laby.addons.cubepanion.core.external.CubepanionAPI;
 import art.ameliah.laby.addons.cubepanion.core.managers.CubepanionManager;
 import art.ameliah.laby.addons.cubepanion.core.managers.submanagers.CooldownManager;
@@ -60,15 +58,6 @@ public class State extends SubCommand {
         cooldownManager.getCooldown(CooldownManager.FEATHER, CooldownManager.FEATHER_COOLDOWN_TIME),
         cooldownManager.onCooldown(CooldownManager.FEATHER, CooldownManager.FEATHER_COOLDOWN_TIME));
 
-    CubeSocket socket = addon.getSocket();
-    CubeSocketSession session = socket.getSession();
-    String socketState = String.format(
-        "Socket State:\n\tConnected: %s\n\tCubeSocketState: %s\n\tKeep Alive Sent: %d\n\tKeep Alive Received: %d\n\t",
-        socket.isConnected(),
-        socket.getState(),
-        session != null ? session.getKeepAlivesSent() : 0,
-        session != null ? session.getKeepAlivesReceived() : 0);
-
     String apiState = String.format(
         "API State:\n\tGames loaded: %d\n\tMaps loaded: %d\n\tChests loaded: %d",
         CubepanionAPI.I().totalGames(),
@@ -77,7 +66,7 @@ public class State extends SubCommand {
     );
 
     displayMessage(
-        state + "\n" + partyState + "\n" + fireballState + "\n" + featherState + "\n" + socketState + "\n" + apiState);
+        state + "\n" + partyState + "\n" + fireballState + "\n" + featherState + "\n" + apiState);
     return true;
   }
 }
