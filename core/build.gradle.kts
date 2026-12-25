@@ -3,8 +3,6 @@ import net.labymod.labygradle.common.extension.LabyModAnnotationProcessorExtensi
 dependencies {
     labyProcessor()
     api(project(":api"))
-
-    compileOnly("io.netty:netty-all:4.1.118.Final")
 }
 
 labyModAnnotationProcessor {

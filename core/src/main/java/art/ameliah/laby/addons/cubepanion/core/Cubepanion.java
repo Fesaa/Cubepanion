@@ -8,7 +8,6 @@ import art.ameliah.laby.addons.cubepanion.core.commands.LeaderboardCommand;
 import art.ameliah.laby.addons.cubepanion.core.commands.debug.Debug;
 import art.ameliah.laby.addons.cubepanion.core.config.CubepanionConfig;
 import art.ameliah.laby.addons.cubepanion.core.config.autovote.AutoVoteSettingsLoader;
-import art.ameliah.laby.addons.cubepanion.core.cubesocket.CubeSocket;
 import art.ameliah.laby.addons.cubepanion.core.external.CubepanionAPI;
 import art.ameliah.laby.addons.cubepanion.core.generated.DefaultReferenceStorage;
 import art.ameliah.laby.addons.cubepanion.core.gui.hud.nametags.LevelTag;
@@ -41,7 +40,6 @@ public class Cubepanion extends LabyAddon<CubepanionConfig> {
 
   private static Cubepanion instance;
   private CubepanionManager manager;
-  private CubeSocket socket;
   private AutoVoteSettingsLoader autoVoteSettingsLoader;
 
   private ChestFinderLink chestFinderLink;
@@ -76,14 +74,6 @@ public class Cubepanion extends LabyAddon<CubepanionConfig> {
     if (functionLink == null) {
       log.warn("FunctionLink is null. Some features may not work.");
     }
-
-    socket = new CubeSocket(
-        this,
-        labyAPI().minecraft().sessionAccessor(),
-        labyAPI().eventBus(),
-        labyAPI().notificationController(),
-        functionLink);
-    registerListener(socket);
 
     this.manager = new CubepanionManager(this);
 
@@ -135,11 +125,6 @@ public class Cubepanion extends LabyAddon<CubepanionConfig> {
   @Nullable
   public FunctionLink getFunctionLink() {
     return functionLink;
-  }
-
-  @NotNull
-  public CubeSocket getSocket() {
-    return socket;
   }
 
   @NotNull
